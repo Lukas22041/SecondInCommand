@@ -4,12 +4,12 @@ NOT SAVE COMPATIBLE
 General Changes:
 
 - Replaced "Continuous Repairs" with "Hull Restoration", based on the vanilla skill.
---> Ships are almost always recoverable, 60% chance to avoid d-mods, 4x Domain-grade Parts from post-battle salvage and d-mods can be repaired anywhere.
+--> Ships are almost always recoverable, 60% chance to avoid d-mods, 4x Domain-grade Parts from post-battle salvage, d-mods can be repaired anywhere.
 - "Carrier Group" now also reduces the damage taken by fighters by 25%.
 - "Fighter Uplink" now also increases the hitpoints of missiles fired by fighters by 50%.
 - "Derelict Operations" now also reduces the crew required by 10% per d-mod.
 - "Derelict Fortifications" now also increases in-combat weapon and engine repair speed by 10% per d-mod.
-- Both improvisation capstones now also occasionaly shuffle your d-mods like vanilla DO.
+- Both improvisation capstones now also occasionally shuffle your d-mods like vanilla DO.
 - "War Room" now provides 3 additional officer slots, up from 2
 - "Privateering" now pays 1000 credits per ship, up from 800.
 - Updated "Polarized Plating" to match its 0.98.5a version.
