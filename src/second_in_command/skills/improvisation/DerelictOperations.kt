@@ -20,6 +20,8 @@ class DerelictOperations : SCBaseSkillPlugin() {
     override fun addTooltip(data: SCData, tooltip: TooltipMakerAPI) {
 
         tooltip.addPara("Deployment point cost of ships reduced by 6%% per d-mod (maximum effect at 5)", 0f, Misc.getHighlightColor(), Misc.getHighlightColor())
+        tooltip.addPara("Crew required reduced by 10%% per d-mod (maximum effect at 5)", 0f, Misc.getHighlightColor(), Misc.getHighlightColor())
+        tooltip.addPara("Ships with d-mods gain new d-mods (up to 5), afterwards their d-mods periodically change", 0f, Misc.getHighlightColor(), Misc.getHighlightColor())
 
     }
 
@@ -41,6 +43,8 @@ class DerelictOperations : SCBaseSkillPlugin() {
         var bonus = 0.06f * dmods
 
         stats.dynamic.getMod(Stats.DEPLOYMENT_POINTS_MOD).modifyMult(id, 1f - bonus)
+
+        stats.minCrewMod.modifyMult(id, 1f - 0.10f * dmods)
 
     }
 

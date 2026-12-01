@@ -17,6 +17,7 @@ class CarrierGroup : SCBaseSkillPlugin() {
     override fun addTooltip(data: SCData, tooltip: TooltipMakerAPI) {
 
         tooltip.addPara("+30%% faster fighter replacement rate", 0f, Misc.getHighlightColor(), Misc.getHighlightColor())
+        tooltip.addPara("-25%% damage taken by ship's fighters", 0f, Misc.getHighlightColor(), Misc.getHighlightColor())
 
     }
 
@@ -30,7 +31,12 @@ class CarrierGroup : SCBaseSkillPlugin() {
     }
 
     override fun applyEffectsToFighterSpawnedByShip(data: SCData, fighter: ShipAPI?, ship: ShipAPI?, id: String?) {
+        var stats = fighter!!.mutableStats
 
+        stats.hullDamageTakenMult.modifyMult(id, 0.75f)
+        stats.armorDamageTakenMult.modifyMult(id, 0.75f)
+        stats.shieldDamageTakenMult.modifyMult(id, 0.75f)
+        stats.empDamageTakenMult.modifyMult(id, 0.75f)
     }
 
 }

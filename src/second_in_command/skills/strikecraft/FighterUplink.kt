@@ -20,6 +20,7 @@ class FighterUplink : SCBaseSkillPlugin() {
         tooltip.addPara("-50%% crew loss due to fighter losses in combat", 0f, Misc.getHighlightColor(), Misc.getHighlightColor())
         tooltip.addPara("+50%% target leading accuracy", 0f, Misc.getHighlightColor(), Misc.getHighlightColor())
         tooltip.addPara("+10%% top speed", 0f, Misc.getHighlightColor(), Misc.getHighlightColor())
+        tooltip.addPara("+50%% missile hitpoints", 0f, Misc.getHighlightColor(), Misc.getHighlightColor())
 
     }
 
@@ -39,6 +40,8 @@ class FighterUplink : SCBaseSkillPlugin() {
         stats.deceleration.modifyPercent(id, 10f * 2f)
 
         stats.autofireAimAccuracy.modifyFlat(id, 0.5f)
+
+        stats.missileHealthBonus.modifyPercent(id, 50f)
 
         stats.dynamic.getStat(Stats.FIGHTER_CREW_LOSS_MULT).modifyMult(id, 0.5f)
     }

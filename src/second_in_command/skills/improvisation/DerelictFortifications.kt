@@ -21,7 +21,9 @@ class DerelictFortifications : SCBaseSkillPlugin() {
 
         tooltip.addPara("+10 armor for damage reduction calculations only per d-mod (maximum effect at 5)", 0f, Misc.getHighlightColor(), Misc.getHighlightColor())
         tooltip.addPara("+3%% armor and hitpoints per d-mod (maximum effect at 5)", 0f, Misc.getHighlightColor(), Misc.getHighlightColor())
+        tooltip.addPara("+10%% faster in-combat weapon and engine repairs per d-mod (maximum effect at 5)", 0f, Misc.getHighlightColor(), Misc.getHighlightColor())
         tooltip.addPara("Reduces most negative effects of d-mods by 20%%*", 0f, Misc.getHighlightColor(), Misc.getHighlightColor())
+        tooltip.addPara("Ships with d-mods gain new d-mods (up to 5), afterwards their d-mods periodically change", 0f, Misc.getHighlightColor(), Misc.getHighlightColor())
 
         tooltip.addSpacer(10f)
 
@@ -46,6 +48,11 @@ class DerelictFortifications : SCBaseSkillPlugin() {
 
         stats.armorBonus.modifyPercent(id, bonus)
         stats.hullBonus.modifyPercent(id, bonus)
+
+        val repairBonus = 10f * dmods
+        val repairTimeMult = 1f / ((100f + repairBonus) / 100f)
+        stats.combatWeaponRepairTimeMult.modifyMult(id, repairTimeMult)
+        stats.combatEngineRepairTimeMult.modifyMult(id, repairTimeMult)
 
 
         stats.dynamic.getStat(Stats.DMOD_EFFECT_MULT).modifyMult(id, 0.80f)

@@ -41,7 +41,7 @@ class AptitudeStarfaring : SCBaseAptitudePlugin() {
 
         var section3 = SCAptitudeSection(false, 3, "industry4")
         section3.addSkill("sc_starfaring_expedition")
-        section3.addSkill("sc_starfaring_continuous_repairs")
+        section3.addSkill("sc_starfaring_hull_restoration")
         addSection(section3)
 
 
