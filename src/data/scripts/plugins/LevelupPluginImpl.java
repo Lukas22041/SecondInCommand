@@ -92,12 +92,12 @@ public class LevelupPluginImpl implements LevelupPlugin {
     public long getXPForLevel(int level) {
         if (level <= 1) return 0;
 
-        if (level - 1 < TOTAL_XP_PER_LEVEL.length) {
+        int max = getMaxLevel();
+        if (level - 1 < max) {
             return TOTAL_XP_PER_LEVEL[level - 1];
         }
 
-        int max = getMaxLevel();
-        int maxSpecified = TOTAL_XP_PER_LEVEL.length;
+        int maxSpecified = Math.min(TOTAL_XP_PER_LEVEL.length, max);
         long curr = TOTAL_XP_PER_LEVEL[maxSpecified - 1];
         long last = XP_PER_LEVEL[maxSpecified - 1];
         for (int i = maxSpecified; i < level && i < max; i++) {

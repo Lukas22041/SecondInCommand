@@ -73,7 +73,7 @@ class UtilitySkill : SCBaseVanillaShipSkill() {
 
 
 
-                    tooltip!!.addPara("Automated ships require certain skills to be usable and recoverable. " +
+                    tooltip!!.addPara("Automated ships require certain skills to be usable. " +
                             "If active, displays the total deployment points of all automated ships in your fleet and the maximum budget provided by active skills. ",
                         0f)
 

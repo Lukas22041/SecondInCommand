@@ -13,7 +13,7 @@ import second_in_command.specs.SCBaseSkillPlugin
 
 class InGoodHands : SCBaseSkillPlugin() {
 
-    val NUM_OFFICER_BONUS = 2f
+    val NUM_OFFICER_BONUS = 3f
 
 
     override fun getAffectsString(): String {

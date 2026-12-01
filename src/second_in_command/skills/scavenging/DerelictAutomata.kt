@@ -42,7 +42,7 @@ class DerelictAutomata : SCBaseAutoPointsSkillPlugin() {
 
         tooltip.addSpacer(10f)
 
-        tooltip.addPara("Having more than zero automated ship points enables the recovery of automated ships", 0f, Misc.getHighlightColor(), Misc.getHighlightColor())
+        tooltip.addPara("Enables effective maintenance of some automated ships, such as derelict drones", 0f, Misc.getHighlightColor(), Misc.getHighlightColor())
         tooltip.addPara("Automated ships can only be captained by AI cores", 0f, Misc.getHighlightColor(), Misc.getHighlightColor())
 
         tooltip.addSpacer(10f)

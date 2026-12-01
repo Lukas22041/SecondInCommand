@@ -10,10 +10,11 @@ General Changes:
 - "Derelict Operations" now also reduces the crew required by 10% per d-mod.
 - "Derelict Fortifications" now also increases in-combat weapon and engine repair speed by 10% per d-mod.
 - Both improvisation capstones now also occasionally shuffle your d-mods like vanilla DO.
-- "War Room" now provides 3 additional officer slots, up from 2
+- "War Room" & "In Good Hands" now provides 3 additional officer slots, up from 2
 - "Privateering" now pays 1000 credits per ship, up from 800.
 - Updated "Polarized Plating" to match its 0.98.5a version.
-
+- Fixed outdated auto ships skill tooltip.
+- Fixed the wrong XP amount being required for extra storypoints at max level. (reported by Nephari)
 
 Survival-mode only changes:
 
