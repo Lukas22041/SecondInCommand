@@ -1,3 +1,31 @@
+Version 2.2.0
+NOT SAVE COMPATIBLE
+
+General Changes:
+
+- Replaced "Continuous Repairs" with "Hull Restoration", based on the vanilla skill.
+--> Ships are almost always recoverable, 60% chance to avoid d-mods, 4x Domain-grade Parts from post-battle salvage and d-mods can be repaired anywhere.
+- "Carrier Group" now also reduces the damage taken by fighters by 25%.
+- "Fighter Uplink" now also increases the hitpoints of missiles fired by fighters by 50%.
+- "Derelict Operations" now also reduces the crew required by 10% per d-mod.
+- "Derelict Fortifications" now also increases in-combat weapon and engine repair speed by 10% per d-mod.
+- Both improvisation capstones now also occasionaly shuffle your d-mods like vanilla DO.
+- "War Room" now provides 3 additional officer slots, up from 2
+- "Privateering" now pays 1000 credits per ship, up from 800.
+- Updated "Polarized Plating" to match its 0.98.5a version.
+
+
+Survival-mode only changes:
+
+- Executive officers now receive a monthly salary.
+--> 1000 credits base, plus 500 credits for every skill point spent.
+--> Only assigned executive officers receive a salary, and only 10% while in the populated systems.
+- Story points per level reduced to 2 (same as vanilla survival).
+- The bar event for picking an executive officer of your choice does not appear in survival.
+- Executive officers are slightly less likely to appear in comm directories. The chance for more than 1 to appear is massively reduced.
+
+
+
 Version 2.1.2
 
 - Updated to 0.98.5a

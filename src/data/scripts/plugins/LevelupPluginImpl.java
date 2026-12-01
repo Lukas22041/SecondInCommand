@@ -109,6 +109,13 @@ public class LevelupPluginImpl implements LevelupPlugin {
             //last *= XP_REQUIRED_FOR_STORY_POINT_GAIN_AT_MAX_LEVEL_MULT;
             last = (long) (XP_PER_LEVEL[LEVEL_FOR_BASE_XP_FOR_MAXED_STORY_POINT_GAIN - 1] *
                     XP_REQUIRED_FOR_STORY_POINT_GAIN_AT_MAX_LEVEL_MULT);
+
+            if (Misc.isExtended()) {
+                int normal = Global.getSettings().getInt("ext_storyPointsPerLevel");
+                int atMax = Global.getSettings().getInt("ext_storyPointsPerLevelAtMaxLevel");
+                float mult = (float)normal / (float)atMax;
+                last *= mult;
+            }
             curr += last;
         }
 
