@@ -2,6 +2,7 @@ package data.scripts.plugins;
 
 import com.fs.starfarer.api.Global;
 import com.fs.starfarer.api.plugins.LevelupPlugin;
+import com.fs.starfarer.api.util.Misc;
 import second_in_command.misc.SCSettings;
 
 public class LevelupPluginImpl implements LevelupPlugin {
@@ -78,6 +79,9 @@ public class LevelupPluginImpl implements LevelupPlugin {
     }
 
     public int getStoryPointsPerLevel() {
+        if (Misc.isExtended() || Misc.EXTENDED_MODE_DURING_NEW_GAME_SKILLS_TAB) {
+            return Global.getSettings().getInt("ext_storyPointsPerLevel");
+        }
         return (int) Global.getSettings().getFloat("storyPointsPerLevel");
     }
 

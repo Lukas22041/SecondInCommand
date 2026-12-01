@@ -34,7 +34,6 @@ class HullRestoration : SCBaseSkillPlugin() {
 
     }
 
-    //Applied from the separate player skill, as d-mods are rolled while the ship is no longer considered part of the fleet
     override fun callEffectsFromSeparateSkill(stats: MutableShipStatsAPI, hullSize: ShipAPI.HullSize?, id: String?) {
         stats.dynamic.getMod(Stats.DMOD_ACQUIRE_PROB_MOD).modifyMult(id, 1f - DMOD_AVOID_CHANCE)
     }

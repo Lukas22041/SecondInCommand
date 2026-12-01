@@ -14,6 +14,7 @@ import lunalib.lunaExtensions.addLunaTextfield
 import lunalib.lunaUI.elements.LunaSpriteElement
 import second_in_command.SCData
 import second_in_command.misc.SCSettings
+import second_in_command.misc.SCXOSalary
 import second_in_command.misc.addNegativePara
 import second_in_command.misc.addTooltip
 import second_in_command.misc.getAndLoadSprite
@@ -225,10 +226,28 @@ class SCOfficerPickerMenuPanel(var menu: SCSkillMenuPanel, var originalPickerEle
             else if (doesOffficerMatchCategory(officer)) officerParaTextExtra = "Can't assign multiple officers that are part of the same category."
             if (officerParaTextExtra != "") minusText = "-"
 
-            val officerPara = inner.addPara("${officer.person.nameString} - $spRemaining SP $minusText $officerParaTextExtra", 0f, Misc.getTextColor(), Misc.getHighlightColor(), "$spRemaining")
-            officerPara.position.rightOfBottom(row.spParaAnchor.elementPanel, 0f)
-            officerPara.setHighlight("$spRemaining", officerParaTextExtra)
-            officerPara.setHighlightColors(spHighlight, Misc.getNegativeHighlightColor())
+            if (SCXOSalary.isEnabled()) {
+                val officerText = "${officer.person.nameString} - $spRemaining SP"
+                val officerPara = inner.addPara(officerText, 0f, Misc.getTextColor(), Misc.getHighlightColor(), "$spRemaining")
+                officerPara.position.rightOfBottom(row.spParaAnchor.elementPanel, 0f)
+                officerPara.setHighlight("$spRemaining")
+                officerPara.setHighlightColors(spHighlight)
+
+                var xOffset = officerPara.computeTextWidth(officerText)
+                val salaryPara = SCXOSalary.createLabel(inner, officer.isAssigned()) { SCXOSalary.getSpentSkillPoints(officer) }
+                salaryPara.position.rightOfBottom(row.spParaAnchor.elementPanel, xOffset)
+                xOffset += salaryPara.computeTextWidth(salaryPara.text)
+
+                if (officerParaTextExtra != "") {
+                    val extraPara = inner.addPara(" - $officerParaTextExtra", 0f, Misc.getTextColor(), Misc.getNegativeHighlightColor(), officerParaTextExtra)
+                    extraPara.position.rightOfBottom(row.spParaAnchor.elementPanel, xOffset)
+                }
+            } else {
+                val officerPara = inner.addPara("${officer.person.nameString} - $spRemaining SP $minusText $officerParaTextExtra", 0f, Misc.getTextColor(), Misc.getHighlightColor(), "$spRemaining")
+                officerPara.position.rightOfBottom(row.spParaAnchor.elementPanel, 0f)
+                officerPara.setHighlight("$spRemaining", officerParaTextExtra)
+                officerPara.setHighlightColors(spHighlight, Misc.getNegativeHighlightColor())
+            }
 
             row.skillBar.recalculateInitialSectionRequirements()
 

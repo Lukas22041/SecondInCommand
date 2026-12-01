@@ -10,8 +10,6 @@ import patchlib.api.patch.Patch
 import patchlib.api.patch.RedirectMethodCall
 import second_in_command.SCUtils
 
-/** Vanilla's FieldRepairsScript only shuffles d-mods if the player has the vanilla Derelict Operations skill.
- * Makes that check also pass while SiC's Derelict Operations or Derelict Fortifications skill is active. */
 @Patch(target = ClassMatch(type = FieldRepairsScript::class))
 object SCDerelictDModShufflePatch {
 

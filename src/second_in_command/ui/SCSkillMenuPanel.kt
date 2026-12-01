@@ -6,6 +6,7 @@ import com.fs.starfarer.api.characters.SkillSpecAPI
 import com.fs.starfarer.api.impl.campaign.ids.Sounds
 import com.fs.starfarer.api.ui.Alignment
 import com.fs.starfarer.api.ui.CustomPanelAPI
+import com.fs.starfarer.api.ui.LabelAPI
 import com.fs.starfarer.api.ui.TooltipMakerAPI
 import com.fs.starfarer.api.ui.UIPanelAPI
 import com.fs.starfarer.api.util.Misc
@@ -468,12 +469,21 @@ class SCSkillMenuPanel(var parent: UIPanelAPI,
         officerPara.setHighlightColors(aptitudePlugin.color, hlColor)
         officerPara.position.rightOfBottom(row.spParaAnchor.elementPanel, 0f)
 
+        val pendingSpentSkillPoints = { officer.activeSkillIDs.size + (officer.skillPoints - row.skillBar.calculateRemainingSP()) }
+        val salaryPara: LabelAPI? = if (SCXOSalary.isEnabled()) SCXOSalary.createLabel(subelement, true, pendingSpentSkillPoints) else null
+        salaryPara?.position?.rightOfBottom(row.spParaAnchor.elementPanel, officerPara.computeTextWidth(officerPara.text))
+
         row.spParaAnchor.advance {
             spRemaining = row.skillBar.calculateRemainingSP()
             var hlColor = if (spRemaining == 0) Misc.getGrayColor() else Misc.getHighlightColor()
             officerPara.text = (if (isUseCompactLayout()) "${aptitudePlugin.name} - " else "") + "${officer.person.nameString} - $spRemaining SP"
             officerPara.setHighlight(aptitudePlugin.name, "$spRemaining")
             officerPara.setHighlightColors(aptitudePlugin.color, hlColor)
+
+            if (salaryPara != null) {
+                SCXOSalary.updateLabel(salaryPara, pendingSpentSkillPoints(), true)
+                salaryPara.position.rightOfBottom(row.spParaAnchor.elementPanel, officerPara.computeTextWidth(officerPara.text))
+            }
         }
 
 

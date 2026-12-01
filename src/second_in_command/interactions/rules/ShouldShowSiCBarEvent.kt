@@ -12,6 +12,7 @@ class ShouldShowSiCBarEvent : BaseCommandPlugin() {
                          params: MutableList<Misc.Token>?,
                          memoryMap: MutableMap<String, MemoryAPI>?): Boolean {
 
+        if (Misc.isExtended()) return false
         return SCSettings.startBarEventEnabled
     }
 

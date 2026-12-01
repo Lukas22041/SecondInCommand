@@ -16,6 +16,7 @@ import com.fs.starfarer.api.ui.TooltipMakerAPI
 import com.fs.starfarer.api.util.Misc
 import lunalib.lunaExtensions.addLunaElement
 import org.lwjgl.input.Keyboard
+import second_in_command.misc.SCXOSalary
 import second_in_command.SCUtils
 import second_in_command.specs.SCBaseSkillPlugin
 import second_in_command.specs.SCOfficer
@@ -98,8 +99,19 @@ class SCOfficerHireDialogDelegate(var original: InteractionDialogPlugin, var per
             var costString = Misc.getDGSCredits(cost)
             var creditsString = Misc.getDGSCredits(credits.get())
 
-            dialog.textPanel.addPara("I'l expect a transaction of $costString credits, we can decide on the details of a monthly pay at a later date. " +
-                    "Once the transfer is complete, i can be ready to board within the hour.\"", Misc.getTextColor(), Misc.getHighlightColor(), "$costString")
+            if (SCXOSalary.isEnabled()) {
+                var salaryString = Misc.getWithDGS(SCXOSalary.getFullSalary(SCXOSalary.getSpentSkillPoints(scOfficer)))
+                var bonusString = Misc.getWithDGS(cost)
+                dialog.textPanel.addPara("I'll expect a $bonusString credit hiring bonus, and afterwards a starting salary of $salaryString credits per month. " +
+                        "Once the initial transfer is complete, I can be ready to board within the hour.\"", Misc.getTextColor(), Misc.getHighlightColor(), bonusString, salaryString)
+                var populatedMult = "${Math.round(SCXOSalary.getPopulatedSystemsMult() * 100f)}%"
+                dialog.textPanel.addPara("This executive officer will receive their full salary only when outside of the populated systems. " +
+                        "When operating in civilized space, they will receive %s of their salary.",
+                    Misc.getTextColor(), Misc.getHighlightColor(), populatedMult)
+            } else {
+                dialog.textPanel.addPara("I'l expect a transaction of $costString credits, we can decide on the details of a monthly pay at a later date. " +
+                        "Once the transfer is complete, i can be ready to board within the hour.\"", Misc.getTextColor(), Misc.getHighlightColor(), "$costString")
+            }
 
             dialog.textPanel.addPara("You have $creditsString credits available.", Misc.getTextColor(), Misc.getHighlightColor(), "$creditsString")
 

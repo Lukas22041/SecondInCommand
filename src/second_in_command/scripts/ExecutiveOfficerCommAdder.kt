@@ -52,17 +52,24 @@ class ExecutiveOfficerCommAdder : EconomyTickListener {
             SCSettings.CommRarity.Normal -> 0.85f
             SCSettings.CommRarity.Common -> 1f
         }
+
+        var additionalMult = 1f
+        if (Misc.isExtended()) {
+            chance -= 0.1f
+            additionalMult = 0.5f
+        }
+
         for (market in markets) {
             if (market == null || market.isHidden) continue
 
             if (Random().nextFloat() >= chance) continue
 
             var count = 1
-            if (Random().nextFloat() >= 0.45f && SCSettings.commRarity != SCSettings.CommRarity.Rare) count += 1
-            if (Random().nextFloat() >= 0.70f && SCSettings.commRarity == SCSettings.CommRarity.Rare) count += 1
+            if (Random().nextFloat() < 0.55f * additionalMult && SCSettings.commRarity != SCSettings.CommRarity.Rare) count += 1
+            if (Random().nextFloat() < 0.30f * additionalMult && SCSettings.commRarity == SCSettings.CommRarity.Rare) count += 1
 
             //3rd XO for common.
-            if (Random().nextFloat() >= 0.5f && SCSettings.commRarity == SCSettings.CommRarity.Common) count += 1
+            if (Random().nextFloat() < 0.5f * additionalMult && SCSettings.commRarity == SCSettings.CommRarity.Common) count += 1
 
             var alreadyPicked = ArrayList<String>()
 

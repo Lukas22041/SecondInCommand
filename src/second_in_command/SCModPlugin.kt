@@ -121,6 +121,7 @@ class SCModPlugin : BaseModPlugin() {
 
         Global.getSector().listenerManager.addListener(NPCFleetInflater(), true)
         Global.getSector().listenerManager.addListener(ScavengingScrapLootListener(), true)
+        Global.getSector().listenerManager.addListener(XOSalaryReporter(), true)
         Global.getSector().addTransientListener(ScavengingScrapLootFromBattleListener())
 
         Global.getSector().addTransientListener(SCCampaignEventListener())
